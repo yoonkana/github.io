@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html data-page-node-id="Tmo6QEjvZygYgib1163l5o" lang="zh-CN">
+<head data-page-node-id="tCdDlN2mEgquzfeSat2Hnw">
+<script data-page-node-id="Mu4wxvC1sCCfnus8waQDIb" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="He66Ox5lXNCQL1rrtJovPh" charset="UTF-8">
+<meta data-page-node-id="56AxMdurHoL4xH2yvyf0H2" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="uCskSYXTLMuL25unID1bPQ" data-pnid-children="E8veSKfKza120iu62pyx3V">谷圈摆阵模拟器 · 半俯视多款式组合</title>
+<style data-page-node-id="8s2ltva7nENiL5DZAoiOxI" data-pnid-children="c47lMJOpxFsOaP2jGAFu9N">
+  :root {
+    --bg: #FFF8F4; --card: #FFFFFF; --ink: #4A3A44; --muted: #9C8794;
+    --line: #F0DDE6; --pink: #E86A92; --pink-soft: #FDECF2;
+    --purple: #9786E0; --warn: #E05A5A; --shadow: 0 8px 28px rgba(120,70,95,.08);
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif; line-height:1.5; }
+  header { background:linear-gradient(110deg,#FFE3ED 0%,#F3E8FF 55%,#E6F2FF 100%);
+    border-bottom:1px solid var(--line); padding:14px 24px; display:flex; align-items:center;
+    justify-content:space-between; gap:14px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .brand-mark { width:40px; height:40px; border-radius:13px;
+    background:linear-gradient(135deg,#FF8FB4,#A78BFA); color:#fff; display:grid; place-items:center;
+    font-size:19px; box-shadow:0 6px 14px rgba(232,106,146,.28); }
+  h1 { font-size:19px; margin:0; letter-spacing:.4px; }
+  .subtitle { font-size:12px; color:#8A6E7E; margin:1px 0 0; }
+  .header-actions { display:flex; gap:8px; }
+  .layout { display:grid; grid-template-columns:356px minmax(0,1fr); gap:18px;
+    padding:18px 22px 30px; max-width:1560px; margin:0 auto; align-items:start; }
+  .panel, .stage { background:var(--card); border:1px solid var(--line);
+    border-radius:18px; box-shadow:var(--shadow); }
+  .panel { padding:16px; }
+  .stage { padding:16px; overflow:hidden; }
+  .section { padding-bottom:14px; margin-bottom:14px; border-bottom:1px dashed var(--line); }
+  .section:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+  .section-title { font-size:12.5px; font-weight:700; color:var(--pink);
+    display:flex; align-items:center; gap:7px; margin:0 0 10px; }
+  .section-title .num { width:20px; height:20px; border-radius:7px; background:var(--pink-soft);
+    display:grid; place-items:center; font-size:11px; }
+  .section-title .tool { margin-left:auto; display:flex; gap:5px; }
+  .mini { border:1px solid var(--line); background:#fff; color:var(--pink); border-radius:8px;
+    padding:2px 8px; font-size:11px; cursor:pointer; font-family:inherit; font-weight:600; }
+  .mini:hover { background:var(--pink-soft); }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px; }
+  .chip { border:1px solid var(--line); background:#FFFDFD; color:var(--ink); border-radius:999px;
+    padding:4px 9px; font-size:11px; cursor:pointer; transition:.15s; }
+  .chip:hover { border-color:var(--pink); color:var(--pink); background:var(--pink-soft); }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
+  .row.triple { grid-template-columns:repeat(3,1fr); }
+  .field { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .field label { font-size:11px; color:var(--muted); font-weight:600; }
+  .field .unit { font-weight:400; }
+  input[type="number"], select, input[type="text"] { width:100%; border:1px solid #EAD9E1;
+    border-radius:9px; padding:6px 8px; font-size:12.5px; color:var(--ink); background:#FFFCFD;
+    outline:none; font-family:inherit; }
+  input[type="number"]:focus, select:focus, input[type="text"]:focus {
+    border-color:var(--pink); box-shadow:0 0 0 3px var(--pink-soft); }
+  input[type="range"] { width:100%; accent-color:var(--pink); margin:0; }
+  .check { display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--muted);
+    cursor:pointer; user-select:none; }
+  .check input { accent-color:var(--pink); }
+  .checks { display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+  .seg { display:flex; background:#FBF2F6; border-radius:9px; padding:3px; gap:2px; flex-wrap:wrap; }
+  .seg button { flex:1 1 auto; border:none; background:transparent; color:var(--muted);
+    font-size:11px; padding:5px 6px; border-radius:7px; cursor:pointer; font-family:inherit; white-space:nowrap; }
+  .seg button.active { background:#fff; color:var(--pink); font-weight:700;
+    box-shadow:0 2px 6px rgba(120,70,95,.08); }
+  .item-list { display:flex; flex-direction:column; gap:6px; max-height:215px; overflow:auto; padding-right:2px; }
+  .item-card { border:1px solid var(--line); border-radius:11px; padding:8px 9px; background:#FFFCFD;
+    cursor:pointer; display:flex; align-items:center; gap:8px; transition:.15s; }
+  .item-card:hover { border-color:var(--pink); }
+  .item-card.active { border-color:var(--pink); background:var(--pink-soft); }
+  .item-swatch { width:24px; height:24px; border-radius:8px; flex:none; border:2px solid #fff;
+    box-shadow:0 1px 4px rgba(120,70,95,.2); }
+  .item-swatch.circle { border-radius:50%; }
+  .item-info { flex:1; min-width:0; }
+  .item-name { font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .item-meta { font-size:10.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .item-ops { display:flex; gap:3px; }
+  .icon-btn { border:none; background:transparent; color:var(--muted); cursor:pointer;
+    font-size:13px; padding:2px 4px; border-radius:6px; line-height:1; }
+  .icon-btn:hover { background:#fff; color:var(--pink); }
+  .plans { display:flex; flex-direction:column; gap:5px; }
+  .plan { display:flex; align-items:center; justify-content:space-between; gap:6px;
+    border:1px solid var(--line); border-radius:9px; padding:6px 9px; background:#FFFCFD;
+    cursor:pointer; text-align:left; font-family:inherit; }
+  .plan:hover { border-color:var(--pink); }
+  .plan.active { border-color:var(--pink); background:var(--pink-soft); }
+  .plan-main { font-size:12px; font-weight:700; }
+  .plan-sub { font-size:10.5px; color:var(--muted); }
+  .badge { font-size:10px; font-weight:700; padding:2px 7px; border-radius:999px;
+    background:#E9F8F2; color:#2F9677; white-space:nowrap; }
+  .badge.mid { background:#F1EEFF; color:#7E6CD6; }
+  .manual-box { margin-top:7px; padding:8px; border-radius:9px; background:#FBF3F7;
+    border:1px dashed #EACAD8; }
+  .hint { font-size:10.5px; color:var(--muted); margin:6px 0 0; line-height:1.5; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin-bottom:12px; }
+  .stat { background:linear-gradient(180deg,#FFFDFD,#FDF5F8); border:1px solid var(--line);
+    border-radius:12px; padding:9px 11px; }
+  .stat .k { font-size:10.5px; color:var(--muted); }
+  .stat .v { font-size:16px; font-weight:800; margin-top:1px; letter-spacing:-.3px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .stat .v small { font-size:10.5px; font-weight:600; color:var(--muted); }
+  .stat.hi .v { color:var(--pink); }
+  .canvas-wrap { background:radial-gradient(circle at 50% 35%,#FFFDFE,#FAF2F6);
+    border:1px solid var(--line); border-radius:14px; padding:6px; touch-action:none; }
+  #scene { width:100%; height:auto; display:block; border-radius:10px; user-select:none; touch-action:none; }
+  #scene .draggable { cursor:grab; }
+  #scene .dragging { cursor:grabbing; }
+  .notice { margin-top:9px; font-size:12px; color:var(--muted); display:flex; gap:7px; align-items:flex-start; }
+  .notice.warn { color:var(--warn); font-weight:600; }
+  .stage-foot { display:flex; justify-content:space-between; align-items:center; gap:10px;
+    margin-top:10px; flex-wrap:wrap; }
+  .legend { display:flex; gap:12px; font-size:11px; color:var(--muted); flex-wrap:wrap; }
+  .legend span { display:inline-flex; align-items:center; gap:5px; }
+  .dot { width:9px; height:9px; border-radius:3px; display:inline-block; }
+  .btn { border:1px solid var(--line); background:#fff; color:var(--ink); padding:7px 12px;
+    border-radius:10px; font-size:12px; font-weight:600; cursor:pointer; font-family:inherit; transition:.15s; }
+  .btn:hover { border-color:var(--pink); color:var(--pink); }
+  .btn.primary { background:var(--pink); color:#fff; border-color:var(--pink); }
+  .btn.primary:hover { background:#D95580; color:#fff; }
+  .toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:#4A3A44; color:#fff; padding:9px 18px; border-radius:999px; font-size:12.5px;
+    opacity:0; pointer-events:none; transition:.25s; z-index:99; }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  @media (max-width:940px) { .layout { grid-template-columns:1fr; padding:12px; }
+    .stats { grid-template-columns:repeat(2,1fr); } header { padding:12px 14px; } }
+</style>
+</head>
+<body data-page-node-id="yuVMDNWooLooJ9gYH6WIHl">
+<header data-page-node-id="T6C3tdAsP5dMPScYRxrEwT">
+  <div data-page-node-id="mvsAjZHET9AZV2T5CUfwsn" class="brand">
+    <div data-page-node-id="vC9gM6fusxRt0sf0i62y7y" class="brand-mark"><!--pnid:uz1Ulcfk0CVa3j5R7BwS9R-->✿</div>
+    <div data-page-node-id="9E4xXEVowwenjf9ueQ5D49">
+      <h1 data-page-node-id="7F8x0zuCHQ2lFoQFrtwbDH"><!--pnid:RcIjtS8ThWQz2OOcowjSyj-->摆阵模拟器 · 2.5D</h1>
+      <p data-page-node-id="8aXRnOBVRRz8LBaD0qXSQj" class="subtitle"><!--pnid:F7ESDDDlcSJ7AlSReRnMR7-->半俯视真实房间 · 多款式自由组合 · 直接拖动摆位并自动吸附对齐</p>
+    </div>
+  </div>
+  <div data-page-node-id="Vq5c0f0Fyd6TFrCOfqm9tB" class="header-actions">
+    <button data-page-node-id="5p4Y1FUtPQphERFZdcpkwV" class="btn" id="btnReset"><!--pnid:2MXrnEFTikN4AIRUW9C3Sf-->恢复默认</button>
+    <button data-page-node-id="ScJeoIUfs5MKhaA8ef818M" class="btn primary" id="btnExport"><!--pnid:UMO3YfuXLelCyQXR3VZsDm-->导出摆阵图 PNG</button>
+  </div>
+</header>
+
+<main data-page-node-id="6w1VtlbphRYhIjazkdZu2a" class="layout">
+  <aside data-page-node-id="k6y6bMwu5aCV9jjD3MZLsW" class="panel">
+    <div data-page-node-id="Em0JJ6WaUpYSFTUMcbe8Vs" class="section">
+      <h2 data-page-node-id="jEF4k6U8gvl16r4uYsww2t" class="section-title"><span data-page-node-id="3pqS0qeLPXwdCw6AkHbHys" class="num"><!--pnid:gDTdaIS0x0twmm6jxEZXVG-->1</span><!--pnid:3ShEEMaGsJzghhzIromK1d-->房间与视角</h2>
+      <div data-page-node-id="sFPN5gBB47mrcZ6lDOeYRF" class="row triple">
+        <div data-page-node-id="srCDEZj1bQhz8nQpDn5Yf2" class="field"><label data-page-node-id="uC9Az80b5JYyQxeC8GcMnU"><!--pnid:fFZa51RJHCVc511piqEw9y-->长 <span data-page-node-id="L4YyL7WYlRhcsOukXl8EpT" class="unit"><!--pnid:HXofNxHP6sX7qTOW3qQ0l8-->(m)</span></label><input data-page-node-id="XnFRSAOEwPxo0ufO6ad593" id="roomW" max="10" min="1.5" step="0.1" type="number" value="4.0"></div>
+        <div data-page-node-id="9sTzTHLYEGdqg4UK42vtxr" class="field"><label data-page-node-id="N7o5ogiBDUX2L7tPRdsWsb"><!--pnid:Ve9ztSpLPTw9KfAZFxxDk9-->宽 <span data-page-node-id="oP4W4ibtj1tpH2OkBKPcnv" class="unit"><!--pnid:lh6GqvUt6ulEx1UVfFowwr-->(m)</span></label><input data-page-node-id="5OySEZAekSmnw9htDsHhd2" id="roomH" max="10" min="1.5" step="0.1" type="number" value="3.2"></div>
+        <div data-page-node-id="fK5IV8vQRn6XGQjWnpo2Gr" class="field"><label data-page-node-id="clVirf76nI0sXuxQ4XBnbQ"><!--pnid:SqZ9DdvgrJ3im1i85BfHje-->墙高 <span data-page-node-id="IqFK6DOsXIOzKfshDpDui0" class="unit"><!--pnid:g0QVERzHbSCJJi2II8TrJS-->(m)</span></label><input data-page-node-id="T0x1XDJpAWy7iPpHBfdkZ2" id="wallH" max="4" min="1.6" step="0.1" type="number" value="2.6"></div>
+      </div>
+      <div data-page-node-id="HMQWtFgjBIkiPktNdmQQ4X" class="field" style="margin-bottom:6px">
+        <label data-page-node-id="ODYG2cOVe0wPI7aq1AyVCH"><!--pnid:SQfElXXFnQBouolZB7KRJ2-->俯视角度：<span data-page-node-id="CprQPnwxYMalD8ayFplRgP" id="tiltVal"><!--pnid:nMvZYuv5NHkGJRuK8cdFqy-->32°</span> <span data-page-node-id="GKWFLssvAo4bjwHjzzIGjy" class="unit"><!--pnid:XzFWUNp6sOWYvpu5HpIa8S-->（越小越平视，越大越俯视）</span></label>
+        <input data-page-node-id="lyY4cKJw3PpPQ9OS2PjfLj" id="tilt" max="60" min="18" step="1" type="range" value="32">
+      </div>
+      <div data-page-node-id="tvhPQVs1VWf0ct4s8bj1Jn" class="checks">
+        <label data-page-node-id="ojGMQYdsZTcJTVQImZ44r0" class="check"><input data-page-node-id="UUDMZerZJO6hy1waa393ZR" checked id="showFurniture" type="checkbox"><!--pnid:vO7YxRsd7TiLHhAqz964eV--> 显示床 / 书桌 / 衣柜</label>
+        <label data-page-node-id="c3CL5vxTJjH379frkH5cbY" class="check"><input data-page-node-id="GCodDsDycd6n8Bl9R7itJP" checked id="showGrid" type="checkbox"><!--pnid:SqfRsJOBT64ywNfJ6CI1E7--> 显示地面墙面网格</label>
+      </div>
+    </div>
+
+    <div data-page-node-id="PTQr4pmkgzWECir8Sx8Lcw" class="section">
+      <h2 data-page-node-id="ipmq7AsYkFTQUHWSaggxlE" class="section-title"><span data-page-node-id="akZScaLyU5ZJbb9zM0Y2pU" class="num"><!--pnid:VcppsVRrRum5LXqblaBtiQ-->2</span><!--pnid:S7HzXXP4WnzjpAW4G0TZMu-->拖拽吸附设置</h2>
+      <div data-page-node-id="UjCFSjnfP16m24cQANNT2b" class="checks" style="margin-top:0">
+        <label data-page-node-id="lUdiDZUdFhKaHRb2UfuVoB" class="check"><input data-page-node-id="UacTT1GNMLQDdL6k2agGUm" checked id="snapOn" type="checkbox"><!--pnid:aI0muk3xwocUyVAXNbNS17--> 开启吸附</label>
+        <label data-page-node-id="410EmB5vj5vX6ADiwQg2Qb" class="check"><input data-page-node-id="u73TAubPHuICrDkjydNT3z" checked id="snapGrid" type="checkbox"><!--pnid:wK35eZ4ntqlnV9VGsFNXAy--> 吸附网格</label>
+        <label data-page-node-id="GpofNkJhRUoS5sVImJzb2m" class="check"><input data-page-node-id="cPKKXrw5MNSFQqSfPhn9rI" checked id="snapItems" type="checkbox"><!--pnid:aKDRa5TxCdsZcCdoK2BBwY--> 对齐其他款式</label>
+      </div>
+      <div data-page-node-id="ZcY4RLNqXDgi5cRwPguuw3" class="row" style="margin-top:9px; margin-bottom:0">
+        <div data-page-node-id="MgHy9YeAjEHOVK43ibVpl1" class="field"><label data-page-node-id="2GOkbJFCK79gqs3xh7misT"><!--pnid:QIwlNoOtOoQQGwD681lAhb-->网格步长 (mm)</label>
+          <select data-page-node-id="DiB7du4a3b3pAQToVuYAc7" id="gridStep"><option data-page-node-id="0rYcloQVGt7E989aEhssjp" value="25"><!--pnid:21OjBppoWZiPhyFU9bgYIH-->25 mm</option><option data-page-node-id="gmIAdo2Ehn9CQ2vEbDBKsb" selected value="50"><!--pnid:JdRiEgCf70zzigXHpqoQ4M-->50 mm</option><option data-page-node-id="H0ff4lGr6xRxFhOOWrcdkF" value="100"><!--pnid:MIsFghKRLYIhBdTPenP882-->100 mm</option></select>
+        </div>
+        <div data-page-node-id="YkHMqYFgRECunBv5z3n1He" class="field"><label data-page-node-id="mOJN7vk77wu35fuAYQfabx"><!--pnid:GcVfGlkWNXaqNOrX5OkYPN-->&nbsp;</label><button data-page-node-id="NYAX6Wq51QRc2hrWql2cU3" class="btn" id="btnCenterAll" style="width:100%"><!--pnid:sEZlCA8wjgggj2oucxXj5h-->所有款式归位居中</button></div>
+      </div>
+      <p data-page-node-id="wfz30x1jwZCnu9yNlLckoT" class="hint"><!--pnid:Y4Fxz8iwyAgbQRPLKCE3gH-->拖动任意款式时，会自动吸附到网格、各面中线，以及其他款式的边缘 / 中心，并显示对齐辅助线。</p>
+    </div>
+
+    <div data-page-node-id="ACB5qzOshaNzBRcfQkSlVO" class="section">
+      <h2 data-page-node-id="dXv6jlUdXxArhhy6TlvipD" class="section-title"><span data-page-node-id="jzhD0FsCB9Tbf0U9mN973S" class="num"><!--pnid:RayR79IwTW6NHHto8CGKw4-->3</span><!--pnid:crKjjegJFwCmG7PQW13hsG-->款式组合 <span data-page-node-id="mqmUEob5ivqkCodExaurpL" class="tool"><button data-page-node-id="uNK0BoumWA6D2lJZTSUp8z" class="mini" id="btnAdd"><!--pnid:15RstBGTtb4tV8r9vnvVbA-->＋ 添加款式</button></span></h2>
+      <div data-page-node-id="Gu747fumqwF7tI4ZwmxXvE" class="chips" id="presets"></div>
+      <div data-page-node-id="6mBoTxItzZ6yJ54K8R4JUl" class="item-list" id="itemList"></div>
+    </div>
+
+    <div data-page-node-id="dhoc50oIB6Ruqlc63nhY50" class="section">
+      <h2 data-page-node-id="sIsz4Fu3TPQbJCae4i8ZnJ" class="section-title"><span data-page-node-id="WBbUcEf6A2QoIAa7qaqw2P" class="num"><!--pnid:c5NiQKMJzAYv18MmHYDU8n-->4</span><!--pnid:l344TOHKWmfivQBFJlsbTN-->编辑选中款式 <span data-page-node-id="x4zBc4basSfjruEOC8Ha0W" class="tool"><button data-page-node-id="QIIkRANsrdkONLmT2b8bUk" class="mini" id="btnDup"><!--pnid:7JM1dL1gxOO50LEXkXoDgk-->复制</button><button data-page-node-id="BmFxptRK65XFd5Z0Rjyigy" class="mini" id="btnDel"><!--pnid:Vgrn2PlmqYhfytCutEeSL9-->删除</button></span></h2>
+      <div data-page-node-id="qVgMwOEr494icw02oH3McR" class="field" style="margin-bottom:9px"><label data-page-node-id="0Md4onfacBdP9whH4Bs1IK"><!--pnid:o9TP6l7EUgpxAD154Y6aPD-->款式名称</label><input data-page-node-id="9Xh2q7GEDN4bAqH9W1ot3J" id="fName" maxlength="24" type="text"></div>
+      <div data-page-node-id="fvxOVkHWsKhtDSYWR7U5Kd" class="field" style="margin-bottom:9px">
+        <label data-page-node-id="ikrskB1CFsD1dqyxNLFl40"><!--pnid:eR6hzEuku7LIK5ewAHmHDD-->摆放在哪里（可直接选墙面）</label>
+        <div data-page-node-id="hK57x2plCCGsxWuQYfQdkR" class="seg" id="surfaceSeg">
+          <button data-page-node-id="xMeALul2u2UzsmEoBmWSAx" data-surface="floor"><!--pnid:m1zF5wKlopOHZ3PDoaMz7S-->地面</button>
+          <button data-page-node-id="Q6o4nTE8PO6CZ5MjlCM8Mk" data-surface="bed"><!--pnid:IKluOZobFzxJ3koisqzke6-->床面</button>
+          <button data-page-node-id="t5bHrkcN4aqUFUUTC20SJc" data-surface="desk"><!--pnid:NvkI6yDFxv0ZYkt6vKf3Pe-->书桌</button>
+          <button data-page-node-id="bhCCsZrW7NKE7K6SLlsXju" data-surface="backWall"><!--pnid:pPqFiwYHqcC7lKiGj4vthC-->后墙</button>
+          <button data-page-node-id="tgWjsEow3zpPGuCN99B0gQ" data-surface="leftWall"><!--pnid:pS4q6N8sgnzmimKaZ7Ewol-->左墙</button>
+        </div>
+      </div>
+      <div data-page-node-id="j2FujDYBNr07JdImY0joTG" class="row">
+        <div data-page-node-id="MlwuZ4mOrnlXbajCowZ3v6" class="field"><label data-page-node-id="7akTqtAnnsPOb1LYgE9MLG"><!--pnid:f8LPfvY4vnDw12o0GxOiUx-->单个宽度 <span data-page-node-id="z52j3ZWblZPWYUrk7EWJD6" class="unit"><!--pnid:OUgoFVFoO3T4uLULIMWCaL-->(mm)</span></label><input data-page-node-id="Zcr8ZHzL5NDQoZb6Wx0XBl" id="fW" max="2000" min="10" step="1" type="number"></div>
+        <div data-page-node-id="Zg82buak7VyVpEHaXjHIGb" class="field"><label data-page-node-id="cKNWB7c669fnVgypd2CF3T"><!--pnid:t5VlDIR7ebxZmgkWp47twL-->单个高度 <span data-page-node-id="iqGN8Zet8xXhX5t2J7ffJ4" class="unit"><!--pnid:BJRqy1tV9N73BjzCF3GOC5-->(mm)</span></label><input data-page-node-id="dTLrN4O8EHeLhTzhxMXEak" id="fH" max="2000" min="10" step="1" type="number"></div>
+      </div>
+      <label data-page-node-id="vWnbQfehCdBeX9DNIXoc8a" class="check" style="margin-bottom:8px"><input data-page-node-id="mu4X0WZFFi1VIoUFl8TPf7" id="fLock" type="checkbox"><!--pnid:P2Z8VTD0jYOcKVikAqBuwc--> 锁定正方形尺寸</label>
+      <div data-page-node-id="67qFzcz4CIR7r4cxA9GqTm" class="row">
+        <div data-page-node-id="zJl191lzqDPF2o2tPPyxf0" class="field"><label data-page-node-id="epD54nm1OPsRuJvvLLyz4m"><!--pnid:kk4yaROdfQqYrAIplRmKv1-->数量 <span data-page-node-id="kyrtFBkxfokHtnhlyp8YJD" class="unit"><!--pnid:gJ8ctJfkP95tFYjNiwCxD9-->(个)</span></label><input data-page-node-id="DLskeNIUjhcnSl3CIQsrvA" id="fCount" max="2000" min="1" step="1" type="number"></div>
+        <div data-page-node-id="kWEiVCmT5eYORbaBSUrNJl" class="field"><label data-page-node-id="KqJcPwNH43Dee6Vw9Pnbu6"><!--pnid:qI1VaGbLqaYQ5DkUtyACeP-->间距 <span data-page-node-id="kwpbsbKXWDjHEVVfmvQ5lS" class="unit"><!--pnid:M1FStCotPVCmFEDZM5uGJS-->(mm)</span></label><input data-page-node-id="6QRlrftphRgMiYDxTGJ9VT" id="fGap" max="100" min="0" step="1" type="number"></div>
+      </div>
+      <div data-page-node-id="FbQXFlbikLlYwioJxtMynX" class="row">
+        <div data-page-node-id="C9iR5Dw5PTNeC7yDv6JQSc" class="field"><label data-page-node-id="4S4hzxqvIQAqPYbpLeCo0q"><!--pnid:rsYnlseli25k2hM0boHdw9-->外观形状</label><select data-page-node-id="dlSUEqCXzndvpdKI6wtLHi" id="fShape">
+          <option data-page-node-id="UEkBCfOkj0iG3NK8HlgLQr" value="circle"><!--pnid:kJr8bt0KOefvecaKkpvR0n-->圆形吧唧</option><option data-page-node-id="l76eJm44ffItuQ4tvpy35g" value="round"><!--pnid:MdY8LZRkPeEBkQ2nn5iwnS-->圆角立牌</option><option data-page-node-id="2WuMCIyGBKEYNV2As0Aqgf" value="square"><!--pnid:lwHSPlgSYeKGv5Lplbs3h3-->方形色纸</option>
+        </select></div>
+        <div data-page-node-id="vJ1PRRUjYBTSwjFUcdNLrh" class="field"><label data-page-node-id="cqYmKRz26MsfSGn00HqXXP"><!--pnid:oybHSzJzCARqezHBF1jFzC-->配色</label><select data-page-node-id="btCfC5SLxr7J4usfTCWHfT" id="fPalette">
+          <option data-page-node-id="N3RUQZm0I3BLaX85NMzesW" value="sakura"><!--pnid:BwoVzZpdpFiRr48Yi7g6A2-->樱花粉</option><option data-page-node-id="Ylq2MZvajiaC0sE5z3AWnb" value="starry"><!--pnid:QibrMQHyjLJ8ex2NjX4ToK-->星空紫蓝</option>
+          <option data-page-node-id="A8AYaiWOjZ55U49hDHyONc" value="rainbow"><!--pnid:skzyeNmO6MdkxJbB9c8guG-->彩虹混色</option><option data-page-node-id="IvDsHHgTV0YAyXDrkumrtz" value="cream"><!--pnid:ALFRJzKURySMXYrU2ZEWzf-->奶油米色</option>
+          <option data-page-node-id="1hO9Wju6AT5kpEzzVhkjCw" value="mint"><!--pnid:rgO3py8VkuLoAL140Cmvsj-->薄荷绿</option>
+        </select></div>
+      </div>
+      <div data-page-node-id="GZgP8ycVz6eJT37B65wkWM" class="row">
+        <div data-page-node-id="4EYNHfC49ZPHo6UFb82oyY" class="field"><label data-page-node-id="xSp6amtroFx8jt1rNItlmr"><!--pnid:MZW2i2Yzdpjqfi1ryYZmms-->空位分布</label><select data-page-node-id="7qcWZOBjVhqgHaZVvBVrPQ" id="fEmpty">
+          <option data-page-node-id="FtAdVmN9WMEAiX9mrWGvIS" value="balanced"><!--pnid:8ShrVEaSwVGA016Xc6aSgE-->左右对称留空</option><option data-page-node-id="JwYR5KBi3VFgVhdXrjXheJ" value="end"><!--pnid:JUhZdfqFEQFMyEPJ4fhXNp-->末尾集中留空</option>
+        </select></div>
+        <div data-page-node-id="VaN8xKAUV4zVZFzEhDP5NP" class="field"><label data-page-node-id="r2K12BAKdEb9W0CtJaRdo1"><!--pnid:4riSm3KOmdM2fC5qMUi0QU-->垫板</label><select data-page-node-id="znrCEwcWEClYY8nj7mJDHy" id="fMat">
+          <option data-page-node-id="1A5h7792P2qwZemh8jLQIo" value="on"><!--pnid:FzHJ1G3EaEhSaxU1CvXzJ5-->显示</option><option data-page-node-id="c2U0XJYsII3csQ69oMW6IG" value="off"><!--pnid:Pb3P1L1hbfkshck3I55R6b-->不显示</option>
+        </select></div>
+      </div>
+      <div data-page-node-id="r1pke2mP6wDLeToC6tieev" class="plans" id="plans"></div>
+      <label data-page-node-id="Rmgjy67wFc1CaC4ug1Cvgv" class="check" style="margin-top:8px"><input data-page-node-id="rWcvzkNiYvFZobnDbFjLmC" id="fManual" type="checkbox"><!--pnid:fTMgO3KMPahMNw6WAxPaRf--> 手动指定行列</label>
+      <div data-page-node-id="QtxPNo3RTGmw7X7FG4DapW" class="manual-box" id="manualBox" style="display:none">
+        <div data-page-node-id="EFRqwuk2zmcUgGELZ5uU1k" class="row" style="margin:0">
+          <div data-page-node-id="AQfNvzVsGsQHptT9abmyON" class="field"><label data-page-node-id="mezy2kRNJZEbVXeScqDafw"><!--pnid:Jm7TabHb88FJvjlTrP9q2Z-->行数</label><input data-page-node-id="Kj00TFz8vBwUONCa3eRAVk" id="fRows" max="2000" min="1" type="number"></div>
+          <div data-page-node-id="kvR0IsPmXtIjIbc7xUDkBL" class="field"><label data-page-node-id="EObaYk7yEK70aL7yxQtFjt"><!--pnid:e7AdOry8DxGyQwzJEHd5LJ-->列数</label><input data-page-node-id="zEXZRyqN5wzA5TAo3OST6S" id="fCols" max="2000" min="1" type="number"></div>
+        </div>
+        <p data-page-node-id="w5NNgCqYNqXN14Cs69WC44" class="hint" id="manualHint"></p>
+      </div>
+    </div>
+  </aside>
+
+  <section data-page-node-id="bRb3IC511ysACYafPeAqqR" class="stage">
+    <div data-page-node-id="0FhFv4WdxL08HAOGIf949h" class="stats">
+      <div data-page-node-id="hk2nCPpKuXAEuqjVhjL8Re" class="stat hi"><div data-page-node-id="bHUjFhnAzUYAObUtEd2FfM" class="k"><!--pnid:9bsG8rV1rCYXJ2BY776zXt-->总谷子 / 款式</div><div data-page-node-id="2nfagBSUNdetWJJqCn8mCA" class="v" id="stTotal"><!--pnid:4bN1UPqDCYfGRIM4zewWol-->136 个 · 3 款</div></div>
+      <div data-page-node-id="kjl6YgMWvDiLO36nuxbpt8" class="stat"><div data-page-node-id="mvrvwSRiZoKJWBkBb3Koko" class="k"><!--pnid:Ft2W0BdAccGgEuAKFCxplR-->选中款式阵型</div><div data-page-node-id="Kb6odK0lwWDrg1G7ZFliuT" class="v" id="stGrid"><!--pnid:zs0UMGbyfn6MLcJ0eCabaw-->10 × 10</div></div>
+      <div data-page-node-id="PQ7VUj1z5y2lIPuFkWQ1TT" class="stat"><div data-page-node-id="oKw75TGKMqd3EbAV9nheCg" class="k"><!--pnid:4t8N1nVflUDK2ZkfVenNdn-->选中款式占地</div><div data-page-node-id="qJCtl8QvPsGPGndC8bKV0e" class="v" id="stSize"><!--pnid:KOaH5tZ28CsBaeCqvtA8MH-->61.6 × 61.6<small data-page-node-id="yEg5qPSymTetIglN3337Uh"><!--pnid:55pH7IAZB0X8J5mDQ1ekLl--> cm</small></div></div>
+      <div data-page-node-id="bDyk5BxI3SRBrZPW1jE8KC" class="stat"><div data-page-node-id="rRIBoyv4Ry4q4758GD6mwf" class="k"><!--pnid:hF49TO3WdIVZZa4xana4CQ-->方正度 / 空位</div><div data-page-node-id="nhGxUCtt6v6vGlBs98eGgX" class="v" id="stSquare"><!--pnid:jl0ZfhQC4uUHVvtd12MwWd-->100% · 0 格</div></div>
+    </div>
+    <div data-page-node-id="7s4acs11jTCf3VXYeApBB7" class="canvas-wrap">
+      <svg data-page-node-id="Nq3r4VDLCZPnlJZSXaYGIL" id="scene" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div data-page-node-id="Ir63ndNdtAqSTyDolEU7ZP" class="notice" id="notice"></div>
+    <div data-page-node-id="YRyU7aFl9avWSN5NizlzAt" class="stage-foot">
+      <div data-page-node-id="UeoUa0DCmwJRRgMnuUfo9O" class="legend">
+        <span data-page-node-id="kFnZUSNQiETO4teSEiZnFB"><i data-page-node-id="obYZpdYdrg0igWRg824NoW" class="dot" style="background:#FFB7D5"></i><!--pnid:Sgb1UVwZnfE4Q73jZ0ipp0-->谷子（按住拖动，带吸附）</span>
+        <span data-page-node-id="JCPkmMduLwjV7toLaV9XqQ"><i data-page-node-id="JiYq7WiCgjGNXKxEXuhiVb" class="dot" style="background:#fff; border:1px dashed #D9B6C6"></i><!--pnid:wlFApMQYLvtrhBVYKa0dmR-->空位</span>
+        <span data-page-node-id="CwyCBfyrrYCRXSqFJ0LSZF"><i data-page-node-id="og3FDuUsCfwj3rxg6RYhvT" class="dot" style="background:#F3E6D6; border:1px solid #D8C3A8"></i><!--pnid:1gOZcojl0fWIwtG6BB1tyP-->家具参照</span>
+      </div>
+      <button data-page-node-id="BlvFkHizoQVm2kiQYjDbMk" class="btn" id="btnCopy"><!--pnid:5snZKFCTFBxfNyoHrYlDWc-->复制全部摆阵参数</button>
+    </div>
+  </section>
+</main>
+
+<div data-page-node-id="2G2K78ljwb7JlJTY0irxZH" class="toast" id="toast"></div>
+
+<script data-page-node-id="LU88xcc6xv9eJTyuIkhG2d" data-pnid-children="QKqLs6SAv1e1v8NPtKfIES">
+(function () {
+  'use strict';
+
+  const PRESETS = [
+    { name: '吧唧 58mm', w:58, h:58, count:100, gap:4, shape:'circle', palette:'sakura' },
+    { name: '吧唧 75mm', w:75, h:75, count:64, gap:5, shape:'circle', palette:'rainbow' },
+    { name: '大吧唧 100mm', w:100, h:100, count:36, gap:6, shape:'circle', palette:'cream' },
+    { name: '立牌 100×150', w:100, h:150, count:24, gap:6, shape:'round', palette:'starry' },
+    { name: '色纸 100×150', w:100, h:150, count:12, gap:4, shape:'square', palette:'cream' },
+    { name: '拍立得 86×54', w:86, h:54, count:36, gap:4, shape:'square', palette:'mint' },
+    { name: '方卡 63×88', w:63, h:88, count:40, gap:4, shape:'square', palette:'rainbow' }
+  ];
+
+  const PALETTES = {
+    sakura: ['#FFB7D5','#FF9EC4','#FFC9E0','#F7A8C4','#FFD6E7','#F499BD'],
+    starry: ['#8FB8FF','#A79BFF','#B9D4FF','#9B8CE0','#C5C0FF','#7CC6E8'],
+    rainbow: ['#FF9EB5','#FFC48C','#FFE08A','#9BE0B8','#8FC9FF','#C2A6FF'],
+    cream: ['#F2E2C4','#EAD7B7','#F7ECD8','#E6CFA9','#F5E3C8'],
+    mint: ['#A6E3CE','#8FD8C4','#BDECD9','#7ECBB4','#CFF3E5']
+  };
+
+  const state = {
+    roomW: 4.0, roomH: 3.2, wallH: 2.6, tilt: 32,
+    showFurniture: true, showGrid: true,
+    snapOn: true, snapGrid: true, snapItems: true, gridStep: 50,
+    items: [], selectedId: null
+  };
+  let nextId = 1;
+  const $ = id => document.getElementById(id);
+  const svg = $('scene');
+
+  function toast(msg) {
+    const t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  function clamp(v, a, b, fb) { const n = Number(v); return isFinite(n) ? Math.min(b, Math.max(a, n)) : fb; }
+  function selected() { return state.items.find(i => i.id === state.selectedId) || state.items[0]; }
+
+  function makeItem(preset, surface) {
+    return Object.assign({
+      id: nextId++, name: preset.name, w: preset.w, h: preset.h,
+      count: preset.count, gap: preset.gap, shape: preset.shape, palette: preset.palette,
+      emptyMode: 'balanced', mat: 'on', surface: surface || 'floor',
+      manual: false, rows: 0, cols: 0, selectedPlan: null,
+      u: null, v: null
+    }, preset);
+  }
+
+  function initItems() {
+    state.items = [
+      makeItem(PRESETS[0], 'floor'),
+      makeItem(PRESETS[3], 'backWall'),
+      makeItem(PRESETS[4], 'bed')
+    ];
+    state.selectedId = state.items[0].id;
+    state.items.forEach(it => centerItem(it));
+  }
+
+  // ---------- 投影：轴测半俯视 ----------
+  let cosY = 1, sinY = 0, sinT = 0, cosT = 1;
+  function updateAngles() {
+    const yaw = Math.PI / 4;
+    const tilt = state.tilt * Math.PI / 180;
+    cosY = Math.cos(yaw); sinY = Math.sin(yaw);
+    sinT = Math.sin(tilt); cosT = Math.cos(tilt);
+  }
+  function project(x, y, z) {
+    return { x: x * cosY - y * sinY, y: (x * sinY + y * cosY) * sinT - z * cosT };
+  }
+  function getSurface(key) {
+    const W = state.roomW * 1000, D = state.roomH * 1000, H = state.wallH * 1000;
+    switch (key) {
+      case 'bed': return { key, name:'床面 1.5×2.0m', origin:[60,60,350], uAxis:[1,0,0], vAxis:[0,1,0], uSize:1500, vSize:2000 };
+      case 'desk': return { key, name:'书桌 1.2×0.6m', origin:[W-1300,60,750], uAxis:[1,0,0], vAxis:[0,1,0], uSize:1200, vSize:600 };
+      case 'backWall': return { key, name:'后墙', origin:[0,0,0], uAxis:[1,0,0], vAxis:[0,0,1], uSize:W, vSize:H };
+      case 'leftWall': return { key, name:'左墙', origin:[0,0,0], uAxis:[0,1,0], vAxis:[0,0,1], uSize:D, vSize:H };
+      default: return { key:'floor', name:'房间地面', origin:[0,0,0], uAxis:[1,0,0], vAxis:[0,1,0], uSize:W, vSize:D };
+    }
+  }
+  function planeToWorld(surf, u, v) {
+    return [
+      surf.origin[0] + u * surf.uAxis[0] + v * surf.vAxis[0],
+      surf.origin[1] + u * surf.uAxis[1] + v * surf.vAxis[1],
+      surf.origin[2] + u * surf.uAxis[2] + v * surf.vAxis[2]
+    ];
+  }
+  function projectPlane(surf, u, v) {
+    const w = planeToWorld(surf, u, v);
+    return project(w[0], w[1], w[2]);
+  }
+  function planeBasis(surf) {
+    const o = planeToWorld(surf, 0, 0);
+    const a = planeToWorld(surf, 1, 0), b = planeToWorld(surf, 0, 1);
+    const p0 = project(o[0], o[1], o[2]);
+    const pu = project(a[0], a[1], a[2]);
+    const pv = project(b[0], b[1], b[2]);
+    return { U: { x: pu.x - p0.x, y: pu.y - p0.y }, V: { x: pv.x - p0.x, y: pv.y - p0.y } };
+  }
+  function deltaFromScreen(surf, dx, dy) {
+    const { U, V } = planeBasis(surf);
+    const det = U.x * V.y - U.y * V.x;
+    if (Math.abs(det) < 1e-6) return { du: 0, dv: 0 };
+    return { du: (dx * V.y - dy * V.x) / det, dv: (U.x * dy - U.y * dx) / det };
+  }
+  function polyStr(pts) { return pts.map(p => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' '); }
+
+  // ---------- 排布计算（尽量往正方形靠） ----------
+  function computePlans(count, w, h, gap) {
+    const plans = [];
+    for (let cols = 1; cols <= count; cols++) {
+      const rows = Math.ceil(count / cols);
+      const W = cols * w + (cols - 1) * gap;
+      const H = rows * h + (rows - 1) * gap;
+      const ratio = Math.max(W, H) / Math.min(W, H);
+      const empty = rows * cols - count;
+      const score = (ratio - 1) + empty * 0.00035 + (rows + cols) * 0.00002;
+      plans.push({ rows, cols, W, H, ratio, empty, score });
+    }
+    plans.sort((a, b) => a.score - b.score || a.empty - b.empty || a.rows - b.rows);
+    return plans;
+  }
+  function getPlan(item) {
+    const all = computePlans(item.count, item.w, item.h, item.gap);
+    if (item.manual) {
+      const cols = item.cols || Math.ceil(Math.sqrt(item.count));
+      const rows = Math.max(item.rows || Math.ceil(item.count / cols), Math.ceil(item.count / cols));
+      const W = cols * item.w + (cols - 1) * item.gap;
+      const H = rows * item.h + (rows - 1) * item.gap;
+      return { rows, cols, W, H, empty: rows * cols - item.count,
+        sq: Math.min(W, H) / Math.max(W, H) * 100, all, manual: true };
+    }
+    const p = item.selectedPlan
+      ? (all.find(q => q.rows + 'x' + q.cols === item.selectedPlan) || all[0])
+      : all[0];
+    return Object.assign({}, p, { sq: Math.min(p.W, p.H) / Math.max(p.W, p.H) * 100, all });
+  }
+  function centerItem(item) {
+    const surf = getSurface(item.surface), plan = getPlan(item);
+    item.u = (surf.uSize - plan.W) / 2;
+    item.v = (surf.vSize - plan.H) / 2;
+  }
+  function placements() {
+    return state.items.map(item => {
+      const surf = getSurface(item.surface), plan = getPlan(item);
+      const u = item.u === null ? (surf.uSize - plan.W) / 2 : item.u;
+      const v = item.v === null ? (surf.vSize - plan.H) / 2 : item.v;
+      return { item, surf, plan, u, v };
+    });
+  }
+
+  // ---------- SVG 绘制工具 ----------
+  function el(tag, attrs, parent) {
+    const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) n.setAttribute(k, String(attrs[k]));
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function txt(parent, x, y, str, o) {
+    o = o || {};
+    const t = el('text', {
+      x, y, fill: o.fill || '#9C8794', 'font-size': o.size || 95, 'font-weight': o.weight || 600,
+      'text-anchor': o.anchor || 'start', 'dominant-baseline': 'middle',
+      'font-family': '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif',
+      opacity: o.opacity
+    }, parent);
+    t.textContent = str;
+    return t;
+  }
+  function quadWorld(corners) {
+    return corners.map(c => { const p = project(c[0], c[1], c[2]); return { x:p.x, y:p.y }; });
+  }
+  function facePoly(surf, u, v, w, h) {
+    return [projectPlane(surf,u,v), projectPlane(surf,u+w,v), projectPlane(surf,u+w,v+h), projectPlane(surf,u,v+h)];
+  }
+  function shapePoly(surf, u, v, w, h, shape) {
+    const pts = [];
+    if (shape === 'circle') {
+      const cx = u + w / 2, cy = v + h / 2, rx = w / 2, ry = h / 2;
+      for (let i = 0; i < 20; i++) {
+        const a = i * Math.PI * 2 / 20;
+        pts.push(projectPlane(surf, cx + Math.cos(a) * rx, cy + Math.sin(a) * ry));
+      }
+    } else if (shape === 'round') {
+      const r = Math.min(w, h) * 0.14;
+      const arc = (cu, cv, a0) => {
+        for (let i = 0; i <= 3; i++) {
+          const a = a0 + i * Math.PI / 6;
+          pts.push(projectPlane(surf, cu + Math.cos(a) * r, cv + Math.sin(a) * r));
+        }
+      };
+      arc(u + w - r, v + r, -Math.PI / 2);
+      arc(u + w - r, v + h - r, 0);
+      arc(u + r, v + h - r, Math.PI / 2);
+      arc(u + r, v + r, Math.PI);
+    } else {
+      return facePoly(surf, u, v, w, h);
+    }
+    return pts;
+  }
+  function drawBox(g, x0, y0, z0, x1, y1, z1, top, sideA, sideB, stroke) {
+    const s = stroke || '#C8B2A6';
+    // 前侧面 y=y1
+    el('polygon', { points: polyStr(quadWorld([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]])),
+      fill: sideA, stroke:s, 'stroke-width':10, 'stroke-linejoin':'round' }, g);
+    // 右侧面 x=x1
+    el('polygon', { points: polyStr(quadWorld([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]])),
+      fill: sideB, stroke:s, 'stroke-width':10, 'stroke-linejoin':'round' }, g);
+    // 顶面 z=z1
+    el('polygon', { points: polyStr(quadWorld([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]])),
+      fill: top, stroke:s, 'stroke-width':10, 'stroke-linejoin':'round' }, g);
+  }
+  function rectOnFace(g, surf, u, v, w, h, attrs) {
+    return el('polygon', Object.assign(
+      { points: polyStr(facePoly(surf, u, v, w, h)), 'stroke-linejoin':'round' }, attrs || {}), g);
+  }
+
+  // ---------- 房间 ----------
+  function drawRoom(g, fs) {
+    const W = state.roomW * 1000, D = state.roomH * 1000, H = state.wallH * 1000;
+    const floor = { origin:[0,0,0], uAxis:[1,0,0], vAxis:[0,1,0] };
+    const back = { origin:[0,0,0], uAxis:[1,0,0], vAxis:[0,0,1] };
+    const left = { origin:[0,0,0], uAxis:[0,1,0], vAxis:[0,0,1] };
+    // 后墙、左墙、地板
+    rectOnFace(g, back, 0, 0, W, H, { fill:'#FFF9F4', stroke:'#6E5B66', 'stroke-width':16 });
+    rectOnFace(g, left, 0, 0, D, H, { fill:'#F8F1EA', stroke:'#6E5B66', 'stroke-width':16 });
+    rectOnFace(g, floor, 0, 0, W, D, { fill:'#FBF3E7', stroke:'#6E5B66', 'stroke-width':18 });
+
+    if (state.showGrid) {
+      for (let x = 500; x < W; x += 500) {
+        el('line', { x1: projectPlane(back,x,0).x, y1: projectPlane(back,x,0).y,
+          x2: projectPlane(back,x,H).x, y2: projectPlane(back,x,H).y,
+          stroke:'#F0E6DE', 'stroke-width':6 }, g);
+        el('line', { x1: projectPlane(floor,x,0).x, y1: projectPlane(floor,x,0).y,
+          x2: projectPlane(floor,x,D).x, y2: projectPlane(floor,x,D).y,
+          stroke: x%1000===0?'#E8DAC8':'#F0E6D7', 'stroke-width':x%1000===0?8:4 }, g);
+      }
+      for (let z = 500; z < H; z += 500) {
+        el('line', { x1: projectPlane(back,0,z).x, y1: projectPlane(back,0,z).y,
+          x2: projectPlane(back,W,z).x, y2: projectPlane(back,W,z).y,
+          stroke:'#F0E6DE', 'stroke-width':6 }, g);
+        el('line', { x1: projectPlane(left,0,z).x, y1: projectPlane(left,0,z).y,
+          x2: projectPlane(left,D,z).x, y2: projectPlane(left,D,z).y,
+          stroke:'#EDE3D9', 'stroke-width':6 }, g);
+      }
+      for (let y = 500; y < D; y += 500) {
+        el('line', { x1: projectPlane(left,y,0).x, y1: projectPlane(left,y,0).y,
+          x2: projectPlane(left,y,H).x, y2: projectPlane(left,y,H).y,
+          stroke:'#EDE3D9', 'stroke-width':6 }, g);
+        el('line', { x1: projectPlane(floor,0,y).x, y1: projectPlane(floor,0,y).y,
+          x2: projectPlane(floor,W,y).x, y2: projectPlane(floor,W,y).y,
+          stroke: y%1000===0?'#E8DAC8':'#F0E6D7', 'stroke-width':y%1000===0?8:4 }, g);
+      }
+    }
+    // 后墙窗
+    const wx = Math.min(300, Math.max(100, W - 900));
+    rectOnFace(g, back, wx, 1250, 600, 750, { fill:'#CFE9F7', stroke:'#9BBFD1', 'stroke-width':12 });
+    const wp = projectPlane(back, wx + 300, 1625);
+    txt(g, wp.x, wp.y, '窗', { size:fs*.75, anchor:'middle', fill:'#7CA3B8', opacity:.85 });
+    // 后墙门
+    const dx = Math.max(W - 1300, 300);
+    rectOnFace(g, back, dx, 0, 750, 2050, { fill:'#EAD9C8', stroke:'#C7B09C', 'stroke-width':12 });
+    const dp = projectPlane(back, dx + 375, 1050);
+    txt(g, dp.x, dp.y, '门', { size:fs*.75, anchor:'middle', fill:'#9A8270' });
+
+    if (state.showFurniture) {
+      // 床
+      drawBox(g, 60, 60, 0, 1560, 2060, 350, '#F8EEE2', '#E6D6C4', '#DECBB7', '#CDB7A1');
+      rectOnFace(g, getSurface('bed'), 90, 90, 1320, 340, { fill:'#FFFDF9', stroke:'#E3D3C3', 'stroke-width':8 });
+      rectOnFace(g, getSurface('bed'), 90, 500, 1320, 1410, { fill:'#F3E5D6', stroke:'#E3D3C3', 'stroke-width':8 });
+      el('line', { x1: projectPlane(getSurface('bed'),90,730).x, y1: projectPlane(getSurface('bed'),90,730).y,
+        x2: projectPlane(getSurface('bed'),1410,730).x, y2: projectPlane(getSurface('bed'),1410,730).y,
+        stroke:'#E3D3C3', 'stroke-width':8 }, g);
+      // 书桌
+      drawBox(g, W-1300, 60, 0, W-100, 660, 750, '#EADBC8', '#D6C2AC', '#CBB59E', '#BFA78F');
+      const dsk = projectPlane(getSurface('desk'), 600, 300);
+      txt(g, dsk.x, dsk.y, '书桌', { size:fs*.65, anchor:'middle', fill:'#9A826E', opacity:.8 });
+      // 衣柜（半透明，避免遮挡）
+      const wg = el('g', { opacity:.45 }, g);
+      drawBox(wg, W-500, 900, 0, W-100, Math.min(2700,D-100), 2050,
+        '#E8DFE7', '#D6C8D8', '#CBBACB', '#B8A4B8');
+    }
+    // 房间尺寸标注
+    const f1 = project(0,D,0), f2 = project(W,D,0), f3 = project(W,0,0), f4 = project(0,0,H), f5 = project(W,0,H);
+    const mid1 = { x:(f1.x+f2.x)/2, y:(f1.y+f2.y)/2 };
+    txt(g, mid1.x + fs*1.4, mid1.y + fs*1.4, '房间 ' + state.roomW.toFixed(1) + ' m',
+      { size:fs*.85, fill:'#8A7683', anchor:'middle' });
+    txt(g, (f4.x+f5.x)/2, Math.min(f4.y,f5.y) - fs*1.5,
+      '后墙 · 高 ' + state.wallH.toFixed(1) + ' m（可贴谷子）',
+      { size:fs*.8, fill:'#A88FA0', anchor:'middle' });
+    txt(g, (f3.x+f2.x)/2 + fs*1.6, (f3.y+f2.y)/2, '左墙（可贴谷子）',
+      { size:fs*.75, fill:'#A88FA0', anchor:'middle',
+        transform:'rotate(-90 ' + ((f3.x+f2.x)/2 + fs*1.6) + ' ' + ((f3.y+f2.y)/2) + ')' });
+  }
+
+  // ---------- 吸附计算 ----------
+  function computeSnap(item, u, v, allP) {
+    const surf = getSurface(item.surface), plan = getPlan(item);
+    const W = plan.W, H = plan.H;
+    const basis = planeBasis(surf);
+    const lenU = Math.hypot(basis.U.x, basis.U.y), lenV = Math.hypot(basis.V.x, basis.V.y);
+    const ctm = svg.getScreenCTM();
+    const pxPerUnit = ctm ? Math.abs(ctm.a) : 0.15;
+    const thr = 14 / pxPerUnit;
+    let bestU = null, bestV = null;
+    function addU(val, line) {
+      const d = Math.abs(val - u) * lenU;
+      if (d <= thr && (!bestU || d < bestU.d)) bestU = { d, val, line };
+    }
+    function addV(val, line) {
+      const d = Math.abs(val - v) * lenV;
+      if (d <= thr && (!bestV || d < bestV.d)) bestV = { d, val, line };
+    }
+    if (state.snapGrid) {
+      const st = state.gridStep;
+      addU(Math.round(u / st) * st, { axis:'u', pos:Math.round(u / st) * st, kind:'grid' });
+      addV(Math.round(v / st) * st, { axis:'v', pos:Math.round(v / st) * st, kind:'grid' });
+    }
+    addU((surf.uSize - W) / 2, { axis:'u', pos:(surf.uSize - W) / 2, kind:'center' });
+    addV((surf.vSize - H) / 2, { axis:'v', pos:(surf.vSize - H) / 2, kind:'center' });
+    if (state.snapItems) {
+      allP.forEach(o => {
+        if (o.item.id === item.id || o.item.surface !== item.surface) return;
+        const myU = [u, u + W/2, u + W], otU = [o.u, o.u + o.W/2, o.u + o.W];
+        myU.forEach(a => otU.forEach(b => addU(u + (b - a), {
+          axis:'u', pos:b, kind:'align', v1:Math.min(v,o.v) - 80, v2:Math.max(v+H,o.v+o.H) + 80
+        })));
+        const myV = [v, v + H/2, v + H], otV = [o.v, o.v + o.H/2, o.v + o.H];
+        myV.forEach(a => otV.forEach(b => addV(v + (b - a), {
+          axis:'v', pos:b, kind:'align', u1:Math.min(u,o.u) - 80, u2:Math.max(u+W,o.u+o.W) + 80
+        })));
+      });
+    }
+    const guides = [];
+    if (bestU) guides.push({ axis:'u', line:bestU.line });
+    if (bestV) guides.push({ axis:'v', line:bestV.line });
+    // 限制在摆放面内
+    const nu = Math.max(0, Math.min(surf.uSize - W, bestU ? bestU.val : u));
+    const nv = Math.max(0, Math.min(surf.vSize - H, bestV ? bestV.val : v));
+    return { u: nu, v: nv, guides };
+  }
+  function drawGuides(g, surf, guides) {
+    guides.forEach(({ axis, line }) => {
+      const L = line;
+      let p1, p2;
+      if (axis === 'u') {
+        const a = L.v1 !== undefined ? L.v1 : 0, b = L.v2 !== undefined ? L.v2 : surf.vSize;
+        p1 = projectPlane(surf, L.pos, a); p2 = projectPlane(surf, L.pos, b);
+      } else {
+        const a = L.u1 !== undefined ? L.u1 : 0, b = L.u2 !== undefined ? L.u2 : surf.uSize;
+        p1 = projectPlane(surf, a, L.pos); p2 = projectPlane(surf, b, L.pos);
+      }
+      el('line', { x1:p1.x, y1:p1.y, x2:p2.x, y2:p2.y,
+        stroke: L.kind === 'align' ? '#E86A92' : '#9786E0',
+        'stroke-width':18, 'stroke-dasharray':'70 45', 'stroke-linecap':'round' }, g);
+    });
+  }
+
+  // ---------- 款式绘制 ----------
+  function drawItem(g, p, fs, isSelected) {
+    const { item, surf, plan, u, v } = p;
+    const palette = PALETTES[item.palette] || PALETTES.sakura;
+    const W = plan.W, H = plan.H;
+    const group = el('g', { 'data-id': item.id }, g);
+    // 垫板与阴影
+    if (item.mat === 'on') {
+      const m = 55;
+      rectOnFace(group, surf, u - m + 18, v - m + 18, W + m*2, H + m*2,
+        { fill:'#6E4B5D', opacity:.08 });
+      rectOnFace(group, surf, u - m, v - m, W + m*2, H + m*2,
+        { fill:'#FFFDFE', 'fill-opacity':.94, stroke:'#F0D5E0', 'stroke-width':12 });
+    }
+    // 空位与谷子
+    let placed = 0;
+    for (let r = 0; r < plan.rows; r++) {
+      const filled = Math.min(plan.cols, Math.max(0, item.count - r * plan.cols));
+      const empty = plan.cols - filled;
+      const left = item.emptyMode === 'balanced' && empty > 0 ? Math.floor(empty / 2) : 0;
+      for (let c = 0; c < plan.cols; c++) {
+        const cu = u + c * (item.w + item.gap);
+        const cv = v + r * (item.h + item.gap);
+        const isFilled = c >= left && c < left + filled;
+        if (!isFilled) {
+          const d = Math.min(item.w, item.h) * .08;
+          const pts = shapePoly(surf, cu + d, cv + d, item.w - d*2, item.h - d*2, item.shape);
+          el('polygon', { points: polyStr(pts), fill:'none', stroke:'#DCC6D1',
+            'stroke-width':5, 'stroke-dasharray':'22 18', 'stroke-linejoin':'round' }, group);
+          continue;
+        }
+        const color = palette[(r*2 + c*3 + Math.floor((r+c)/2)) % palette.length];
+        // 阴影
+        const sh = shapePoly(surf, cu + 12, cv + 12, item.w, item.h, item.shape);
+        el('polygon', { points: polyStr(sh), fill:'#7A5568', opacity:.12 }, group);
+        // 主体
+        const pts = shapePoly(surf, cu, cv, item.w, item.h, item.shape);
+        el('polygon', { points: polyStr(pts), fill:color, stroke:'#FFFFFF',
+          'stroke-width':Math.max(5, Math.min(item.w,item.h)*.035), 'stroke-linejoin':'round' }, group);
+        // 高光
+        const hl = shapePoly(surf, cu + item.w*.14, cv + item.h*.1, item.w*.72, item.h*.18,
+          item.shape === 'circle' ? 'circle' : 'round');
+        el('polygon', { points: polyStr(hl), fill:'#FFFFFF', opacity:.32 }, group);
+        placed++;
+      }
+    }
+    // 选中边框
+    const bp = facePoly(surf, u - 80, v - 80, W + 160, H + 160);
+    if (isSelected) {
+      el('polygon', { points: polyStr(bp), fill:'none', stroke:'#E86A92',
+        'stroke-width':22, 'stroke-dasharray':'85 50', 'stroke-linejoin':'round' }, group);
+    }
+    // 名称标签：取阵在屏幕上的最高点，避免遮挡谷子
+    const topPt = facePoly(surf, u, v, W, H).reduce((a, b) => a.y < b.y ? a : b);
+    const lx = topPt.x, ly = topPt.y - fs * .95;
+    el('rect', { x: lx, y: ly - fs*.62, width: Math.max(fs*5.2, item.name.length * fs*.95 + fs*1.1),
+      height: fs*1.35, rx: fs*.4, fill: isSelected ? '#E86A92' : '#FFFFFF',
+      stroke:'#E86A92', 'stroke-width':10, opacity:.96 }, group);
+    txt(group, lx + fs*.55, ly + fs*.06, item.name,
+      { size:fs*.72, fill:isSelected ? '#FFFFFF' : '#C4547C', weight:700 });
+    // 拖拽命中区（覆盖整个阵）
+    const hit = el('polygon', { points: polyStr(bp), fill:'transparent',
+      class: 'draggable', 'data-id': item.id }, group);
+    return hit;
+  }
+
+  // ---------- 主渲染 ----------
+  let lastHits = [];
+  function render(guides) {
+    updateAngles();
+    const allP = placements();
+    const fs = 100;
+    // 计算包围盒决定 viewBox
+    const W = state.roomW * 1000, D = state.roomH * 1000, H = state.wallH * 1000;
+    const corners = [project(0,0,0), project(W,0,0), project(0,D,0), project(W,D,0),
+      project(0,0,H), project(W,0,H), project(0,D,H), project(W,D,H)];
+    let minX = Math.min(...corners.map(p=>p.x)), maxX = Math.max(...corners.map(p=>p.x));
+    let minY = Math.min(...corners.map(p=>p.y)), maxY = Math.max(...corners.map(p=>p.y));
+    const pad = 520;
+    const viewBox = [minX - pad, minY - pad, (maxX - minX) + pad*2, (maxY - minY) + pad*2];
+    svg.setAttribute('viewBox', viewBox.map(v=>v.toFixed(0)).join(' '));
+    svg.innerHTML = '';
+
+    const gRoom = el('g', {}, svg);
+    drawRoom(gRoom, fs);
+    const gItems = el('g', {}, svg);
+    // 按面绘制顺序：墙面 -> 地面 -> 床面 -> 桌面
+    const order = { backWall:0, leftWall:1, floor:2, bed:3, desk:4 };
+    const sorted = allP.slice().sort((a,b) => (order[a.item.surface]||0) - (order[b.item.surface]||0));
+    lastHits = [];
+    sorted.forEach(p => {
+      const hit = drawItem(gItems, p, fs, p.item.id === state.selectedId);
+      lastHits.push({ node: hit, placement: p });
+    });
+    if (guides && guides.length) {
+      const gGuide = el('g', {}, svg);
+      drawGuides(gGuide, getSurface(guides[0].surfKey), guides[0].lines);
+    }
+    updateStats();
+    updateNotice(allP);
+  }
+
+  function updateStats() {
+    const total = state.items.reduce((s,i) => s + i.count, 0);
+    $('stTotal').textContent = total + ' 个 · ' + state.items.length + ' 款';
+    const it = selected();
+    if (!it) return;
+    const p = getPlan(it);
+    $('stGrid').textContent = p.rows + ' × ' + p.cols + (p.manual ? ' (手动)' : '');
+    $('stSize').innerHTML = (p.W/10).toFixed(1) + ' × ' + (p.H/10).toFixed(1) + '<small> cm</small>';
+    $('stSquare').innerHTML = p.sq.toFixed(1) + '% · ' + p.empty + ' 格';
+  }
+  function updateNotice(allP) {
+    const n = $('notice');
+    const over = allP.filter(p => p.u < -1 || p.v < -1 || p.u + p.plan.W > p.surf.uSize + 1 || p.v + p.plan.H > p.surf.vSize + 1);
+    n.className = 'notice';
+    if (over.length) {
+      n.className = 'notice warn';
+      n.textContent = '⚠「' + over.map(p=>p.item.name).join('、') + '」超出了所在摆放面的范围，请缩小数量/尺寸，或点击「所有款式归位居中」。';
+    } else {
+      n.textContent = '按住任意款式即可拖动；拖动时自动吸附网格与各款式边缘/中心，蓝色为网格/中线吸附，粉色为款式对齐线。';
+    }
+  }
+
+  // ---------- 表单与列表同步 ----------
+  function renderList() {
+    const box = $('itemList'); box.innerHTML = '';
+    state.items.forEach(it => {
+      const pal = PALETTES[it.palette] || PALETTES.sakura;
+      const card = document.createElement('div');
+      card.className = 'item-card' + (it.id === state.selectedId ? ' active' : '');
+      card.innerHTML = '<div class="item-swatch ' + (it.shape==='circle'?'circle':'') + '" style="background:' + pal[0] + '"></div>' +
+        '<div class="item-info"><div class="item-name">' + escapeHtml(it.name) + '</div>' +
+        '<div class="item-meta">' + getSurface(it.surface).name + ' · ' + it.w + '×' + it.h + 'mm · ' + it.count + '个</div></div>' +
+        '<div class="item-ops"><button class="icon-btn" data-op="dup" title="复制">⧉</button>' +
+        '<button class="icon-btn" data-op="del" title="删除">✕</button></div>';
+      card.onclick = e => {
+        const op = e.target.dataset && e.target.dataset.op;
+        if (op === 'dup') { dupItem(it.id); return; }
+        if (op === 'del') { delItem(it.id); return; }
+        state.selectedId = it.id; syncForms(); render();
+      };
+      box.appendChild(card);
+    });
+  }
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function syncForms() {
+    const it = selected();
+    if (!it) return;
+    const p = getPlan(it);
+    $('fName').value = it.name; $('fW').value = it.w; $('fH').value = it.h;
+    $('fCount').value = it.count; $('fGap').value = it.gap;
+    $('fShape').value = it.shape; $('fPalette').value = it.palette;
+    $('fEmpty').value = it.emptyMode; $('fMat').value = it.mat;
+    $('fManual').checked = !!it.manual;
+    $('fRows').value = p.rows; $('fCols').value = p.cols;
+    $('manualBox').style.display = it.manual ? 'block' : 'none';
+    $('fLock').checked = false;
+    document.querySelectorAll('#surfaceSeg button').forEach(b => b.classList.toggle('active', b.dataset.surface === it.surface));
+    // 候选方案
+    const top = p.all.slice(0, 3), key = p.rows + 'x' + p.cols;
+    $('plans').innerHTML = '';
+    top.forEach((q, i) => {
+      const sq = (Math.min(q.W,q.H)/Math.max(q.W,q.H)*100).toFixed(1);
+      const b = document.createElement('button');
+      b.className = 'plan' + (!it.manual && key === q.rows+'x'+q.cols ? ' active' : '');
+      b.innerHTML = '<div><div class="plan-main">' + q.rows + ' 行 × ' + q.cols + ' 列</div>' +
+        '<div class="plan-sub">' + (q.W/10).toFixed(1) + ' × ' + (q.H/10).toFixed(1) + ' cm · 空 ' + q.empty + ' 格</div></div>' +
+        '<span class="badge' + (i===1?' mid':'') + '">' + (i===0?'最方 · ':'') + sq + '%</span>';
+      b.onclick = () => {
+        it.manual = false; $('fManual').checked = false; $('manualBox').style.display = 'none';
+        it.selectedPlan = q.rows + 'x' + q.cols; centerItem(it); syncForms(); render();
+      };
+      $('plans').appendChild(b);
+    });
+    renderList();
+  }
+  function dupItem(id) {
+    const src = state.items.find(i => i.id === id);
+    if (!src) return;
+    const copy = Object.assign({}, src, { id: nextId++, name: src.name + ' 副本', u: null, v: null, selectedPlan: null });
+    const idx = state.items.indexOf(src);
+    state.items.splice(idx + 1, 0, copy);
+    const surf = getSurface(copy.surface), plan = getPlan(copy);
+    centerItem(copy);
+    copy.u = Math.min(surf.uSize - plan.W, copy.u + 180);
+    copy.v = Math.min(surf.vSize - plan.H, copy.v + 180);
+    state.selectedId = copy.id; syncForms(); render();
+    toast('已复制款式，可直接拖动摆位');
+  }
+  function delItem(id) {
+    if (state.items.length <= 1) { toast('至少保留一个款式'); return; }
+    state.items = state.items.filter(i => i.id !== id);
+    if (state.selectedId === id) state.selectedId = state.items[0].id;
+    syncForms(); render();
+  }
+  function addItem(preset) {
+    const p = preset || { name:'自定义款式 ' + (state.items.length+1), w:58, h:58,
+      count:36, gap:4, shape:'circle', palette:'mint' };
+    const it = makeItem(p, 'floor');
+    centerItem(it);
+    const surf = getSurface('floor'), plan = getPlan(it);
+    const n = state.items.length;
+    it.u = Math.max(0, Math.min(surf.uSize - plan.W, it.u + (n % 4 - 1.5) * 260));
+    it.v = Math.max(0, Math.min(surf.vSize - plan.H, it.v + (n % 3 - 1) * 220));
+    state.items.push(it);
+    state.selectedId = it.id; syncForms(); render();
+    toast('已添加「' + it.name + '」，可拖动调整位置');
+  }
+
+  // ---------- 拖拽 ----------
+  let drag = null;
+  function clientToSvg(evt) {
+    const pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  svg.addEventListener('pointerdown', e => {
+    const hit = e.target.closest && e.target.closest('.draggable');
+    if (!hit) return;
+    const id = Number(hit.getAttribute('data-id'));
+    const p = allPMap()[id];
+    if (!p) return;
+    state.selectedId = id; syncForms();
+    drag = { item: p.item, surf: p.surf, start: clientToSvg(e), u0: p.u, v0: p.v, moved: false };
+    svg.setPointerCapture(e.pointerId);
+    svg.classList.add('dragging');
+    e.preventDefault();
+  });
+  function allPMap() { const m = {}; placements().forEach(p => m[p.item.id] = p); return m; }
+  svg.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const cur = clientToSvg(e);
+    const d = deltaFromScreen(drag.surf, cur.x - drag.start.x, cur.y - drag.start.y);
+    const rawU = drag.u0 + d.du, rawV = drag.v0 + d.dv;
+    const allP = placements().map(p => p.item.id === drag.item.id
+      ? Object.assign({}, p, { u: rawU, v: rawV }) : p);
+    let snap = { u: rawU, v: rawV, guides: [] };
+    if (state.snapOn) snap = computeSnap(drag.item, rawU, rawV, allP);
+    drag.item.u = snap.u; drag.item.v = snap.v;
+    drag.moved = true;
+    const guides = snap.guides.length ? [{ surfKey: drag.item.surface, lines: snap.guides }] : null;
+    render(guides);
+  });
+  function endDrag(e) {
+    if (!drag) return;
+    drag = null;
+    svg.classList.remove('dragging');
+    try { svg.releasePointerCapture(e.pointerId); } catch(_) {}
+    render();
+  }
+  svg.addEventListener('pointerup', endDrag);
+  svg.addEventListener('pointercancel', endDrag);
+
+  // ---------- 事件绑定 ----------
+  function bind() {
+    ['roomW','roomH','wallH','tilt','showFurniture','showGrid',
+     'snapOn','snapGrid','snapItems','gridStep'].forEach(id => {
+      $(id).addEventListener('input', () => {
+        state.roomW = clamp($('roomW').value,1.5,10,4.0);
+        state.roomH = clamp($('roomH').value,1.5,10,3.2);
+        state.wallH = clamp($('wallH').value,1.6,4,2.6);
+        state.tilt = clamp($('tilt').value,18,60,32);
+        $('tiltVal').textContent = state.tilt + '°';
+        state.showFurniture = $('showFurniture').checked;
+        state.showGrid = $('showGrid').checked;
+        state.snapOn = $('snapOn').checked;
+        state.snapGrid = $('snapGrid').checked;
+        state.snapItems = $('snapItems').checked;
+        state.gridStep = Number($('gridStep').value);
+        if (id === 'roomW' || id === 'roomH' || id === 'wallH') {
+          state.items.forEach(it => { if (['floor','backWall','leftWall','desk'].includes(it.surface)) centerItem(it); });
+        }
+        render();
+      });
+    });
+    document.querySelectorAll('#surfaceSeg button').forEach(b => {
+      b.onclick = () => {
+        const it = selected(); if (!it) return;
+        it.surface = b.dataset.surface;
+        centerItem(it); syncForms(); render();
+        toast('已移到「' + getSurface(it.surface).name + '」');
+      };
+    });
+    const itemFields = ['fName','fW','fH','fCount','fGap','fShape','fPalette','fEmpty','fMat','fManual','fRows','fCols','fLock'];
+    itemFields.forEach(id => {
+      $(id).addEventListener('input', () => {
+        const it = selected(); if (!it) return;
+        const prevW = it.w, prevH = it.h;
+        it.name = $('fName').value || '未命名款式';
+        it.w = clamp($('fW').value,10,2000,it.w);
+        it.h = clamp($('fH').value,10,2000,it.h);
+        if ($('fLock').checked) {
+          if (id === 'fW' || id === 'fLock') $('fH').value = it.w, it.h = it.w;
+          else $('fW').value = it.h, it.w = it.h;
+        }
+        it.count = Math.round(clamp($('fCount').value,1,2000,it.count));
+        it.gap = clamp($('fGap').value,0,100,it.gap);
+        it.shape = $('fShape').value; it.palette = $('fPalette').value;
+        it.emptyMode = $('fEmpty').value; it.mat = $('fMat').value;
+        it.manual = $('fManual').checked;
+        $('manualBox').style.display = it.manual ? 'block' : 'none';
+        it.rows = Math.round(clamp($('fRows').value,1,2000,10));
+        it.cols = Math.round(clamp($('fCols').value,1,2000,10));
+        it.selectedPlan = null;
+        // 尺寸/数量/行列变化时自动重新居中，避免出界
+        if (prevW !== it.w || prevH !== it.h || ['fCount','fGap','fManual','fRows','fCols'].includes(id)) {
+          centerItem(it);
+        }
+        syncForms(); render();
+      });
+    });
+    $('btnAdd').onclick = () => addItem();
+    $('btnDup').onclick = () => dupItem(state.selectedId);
+    $('btnDel').onclick = () => delItem(state.selectedId);
+    $('btnCenterAll').onclick = () => { state.items.forEach(centerItem); render(); toast('所有款式已归位居中'); };
+    $('btnReset').onclick = () => {
+      state.roomW=4.0; state.roomH=3.2; state.wallH=2.6; state.tilt=32;
+      state.showFurniture=true; state.showGrid=true; state.snapOn=true;
+      state.snapGrid=true; state.snapItems=true; state.gridStep=50;
+      $('roomW').value=4.0; $('roomH').value=3.2; $('wallH').value=2.6;
+      $('tilt').value=32; $('tiltVal').textContent='32°';
+      $('showFurniture').checked=true; $('showGrid').checked=true;
+      $('snapOn').checked=true; $('snapGrid').checked=true; $('snapItems').checked=true;
+      $('gridStep').value='50';
+      initItems(); syncForms(); render(); toast('已恢复默认组合');
+    };
+    $('btnCopy').onclick = () => {
+      const txt = '谷圈摆阵方案（半俯视）\n房间：' + state.roomW + '×' + state.roomH + ' m，墙高 ' + state.wallH + ' m\n' +
+        state.items.map((it,i) => {
+          const p = getPlan(it);
+          return (i+1) + '. ' + it.name + '｜' + getSurface(it.surface).name + '｜' + it.w + '×' + it.h + 'mm ×' + it.count +
+            '个，间距' + it.gap + 'mm｜' + p.rows + '×' + p.cols + '｜占地 ' + (p.W/10).toFixed(1) + '×' + (p.H/10).toFixed(1) + 'cm（方正度 ' + p.sq.toFixed(1) + '%）';
+        }).join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(()=>toast('全部摆阵参数已复制')).catch(()=>toast('复制失败'));
+      } else toast('当前环境不支持自动复制');
+    };
+    $('btnExport').onclick = () => {
+      const vb = svg.getAttribute('viewBox').split(' ').map(Number);
+      const clone = svg.cloneNode(true);
+      clone.setAttribute('width', vb[2]); clone.setAttribute('height', vb[3]);
+      const data = new XMLSerializer().serializeToString(clone);
+      const url = URL.createObjectURL(new Blob([data], { type:'image/svg+xml;charset=utf-8' }));
+      const img = new Image();
+      img.onload = () => {
+        const sc = 2, cv = document.createElement('canvas');
+        cv.width = Math.round(vb[2]*sc); cv.height = Math.round(vb[3]*sc);
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#FAF2F6'; ctx.fillRect(0,0,cv.width,cv.height);
+        ctx.drawImage(img,0,0,cv.width,cv.height);
+        URL.revokeObjectURL(url);
+        const a = document.createElement('a');
+        a.download = '谷阵组合_' + state.items.length + '款.png';
+        a.href = cv.toDataURL('image/png'); a.click();
+        toast('摆阵图已导出');
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); toast('导出失败'); };
+      img.src = url;
+    };
+  }
+  function initPresets() {
+    const box = $('presets');
+    PRESETS.forEach(p => {
+      const b = document.createElement('button');
+      b.className = 'chip'; b.textContent = '＋' + p.name;
+      b.onclick = () => addItem(p);
+      box.appendChild(b);
+    });
+  }
+
+  initPresets();
+  bind();
+  initItems();
+  syncForms();
+  render();
+})();
+</script>
+</body>
+</html>
